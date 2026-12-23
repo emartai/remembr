@@ -54,7 +54,7 @@ except Exception:  # pragma: no cover
         def compile(self) -> _CompiledGraph:
             return _CompiledGraph(self._nodes, self._edges, self._routers)
 
-from src.agents.research import DuckDuckGoSearchTool, ResearchAgent
+from src.agents.research import ResearchAgent, default_search_tool
 from src.agents.review import ReviewAgent
 from src.agents.writing import WritingAgent
 from src.memory import SharedLangGraphMemory
@@ -114,7 +114,7 @@ def run_topic(topic: str, deps: GraphDependencies) -> PipelineState:
 
 
 def default_dependencies(llm: Any, memory: SharedLangGraphMemory) -> GraphDependencies:
-    return GraphDependencies(llm=llm, memory=memory, search_tool=DuckDuckGoSearchTool())
+    return GraphDependencies(llm=llm, memory=memory, search_tool=default_search_tool())
 
 
 def _next_step(state: PipelineState, max_loops: int, confidence_threshold: float) -> str:
