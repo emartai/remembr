@@ -57,7 +57,7 @@ That is the core pattern: feedback lives in Remembr and becomes retrieval contex
 
 - `src/graph.py`: LangGraph state machine and loop condition.
 - `src/memory.py`: thin Remembr + LangGraph adapter wrapper shared by all agents.
-- `src/agents/research.py`: research node plus a web search tool.
+- `src/agents/research.py`: research node plus the Exa and DuckDuckGo search tools.
 - `src/agents/writing.py`: draft generation node.
 - `src/agents/review.py`: review node that stores feedback memories.
 - `src/topics.py`: sample topics and topic slug helper.
@@ -100,6 +100,13 @@ Copy `.env.example` to `.env` and set:
 - `REMEMBR_BASE_URL`
 - `OPENAI_API_KEY`
 - optionally `OPENAI_MODEL`
+- optionally `EXA_API_KEY`
+
+### Web search
+
+With `EXA_API_KEY` set, the research agent searches with [Exa](https://exa.ai) and receives page excerpts with their source URLs. The prompt asks the model to keep those URLs in the findings it saves, so later agents can check where a claim came from. Your topic is sent to Exa, and searches use your Exa credits.
+
+Without the key, the example uses DuckDuckGo's instant-answer endpoint, which needs no account.
 
 ## Run The Tests
 
@@ -112,5 +119,5 @@ pytest
 
 - This does not fine-tune models; it is retrieval plus orchestration.
 - This does not replace evals or human review; it gives agents a durable memory surface.
-- The bundled web-search tool uses DuckDuckGo’s public instant-answer endpoint, which is lightweight and imperfect.
+- The DuckDuckGo fallback uses a public instant-answer endpoint, which returns nothing for many topics and no source URLs.
 - This is a reference architecture meant to be forked, specialized, and hardened for your own workloads.
