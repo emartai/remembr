@@ -104,7 +104,7 @@ Copy `.env.example` to `.env` and set:
 
 ### Web search
 
-With `EXA_API_KEY` set, the research agent searches with [Exa](https://exa.ai) and receives page excerpts with their source URLs. The prompt asks the model to keep those URLs in the findings it saves, so later agents can check where a claim came from. Your topic is sent to Exa, and searches use your Exa credits.
+With `EXA_API_KEY` set, the research agent searches with [Exa](https://exa.ai) and receives page excerpts with their source URLs. The model cites results by number and the code adds the matching URLs before saving each finding, so later agents can check where a claim came from. Findings without a valid citation are saved as `(source not identified)`, and links that came from neither the search nor memory are removed. A link shows which page the model cited, not that the page supports the claim. Your topic is sent to Exa, and searches use your Exa credits.
 
 Without the key, the example uses DuckDuckGo's instant-answer endpoint, which needs no account.
 
