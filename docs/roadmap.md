@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 29 October 2026. Remembr is a shared, persistent memory server for multi-agent systems across frameworks and coding tools.
+Updated 29 December 2026. Remembr is a shared, persistent memory server for multi-agent systems across frameworks and coding tools.
 
 This is a delivery plan, not a list of completed features or promised dates. Existing storage, sessions, local embeddings, SDKs, adapters and lifecycle features remain part of the product. Source availability does not replace release verification.
 
@@ -34,9 +34,9 @@ This is a delivery plan, not a list of completed features or promised dates. Exi
 - Evaluate confidence, decay and consolidation against a raw-episode baseline.
 - Add knowledge-graph queries only when demonstrated tasks require them.
 
-## Commercial track
+## Non-commercial project
 
-Paid setup/support or manually operated hosting can follow verified operations and willingness to pay. Developer portal, advanced access controls, audit retention, SSO and enterprise deployments follow real requirements. Pricing, SLAs and certification remain uncommitted until supported by evidence.
+Remembr is MIT-licensed and developed as a non-commercial open-source project. There is no paid version, paid hosting or paid support. Access controls, audit retention and other features that teams need are built in the open and follow real requirements.
 
 ## Retained longer-term directions
 
